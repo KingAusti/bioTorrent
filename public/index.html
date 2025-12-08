@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bioTorrent Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="settings.html" class="nav-link">Settings</a>
+    <a href="status.html" class="nav-link" style="right: 90px;">Active Download</a>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">
+                <span>b</span><span>i</span><span>o</span><span>T</span><span>o</span><span>r</span><span>r</span><span>e</span><span>n</span><span>t</span>
+            </h1>
+        </header>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search torrents...">
+            <div class="buttons">
+                <button onclick="performSearch()">Search</button>
+                <button onclick="performSearch()">I'm Feeling Lucky</button>
+            </div>
+        </div>
+        
+        <div id="results" class="results">
+            <!-- Results injected here -->
+        </div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

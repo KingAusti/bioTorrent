@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - bioTorrent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="/" class="nav-link">Back to Search</a>
+
+    <div class="container">
+        <h2>Settings</h2>
+        <div class="settings-form">
+            <div class="form-group">
+                <label>Search Provider URL</label>
+                <input type="text" id="searchProvider" placeholder="https://thepiratebay10.org">
+            </div>
+
+            <div class="form-group">
+                <label>Download Path (Container Path)</label>
+                <input type="text" id="downloadPath" placeholder="/app/downloads">
+            </div>
+
+            <div class="form-group">
+                <label>VPN Config Path (.ovpn)</label>
+                <input type="text" id="vpnConfigPath" placeholder="/app/config/vpn.ovpn">
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="vpnEnabled"> Enable VPN
+                </label>
+            </div>
+
+            <button onclick="saveSettings()">Save Settings</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        loadSettings();
+    </script>
+</body>
+
+</html>
+
