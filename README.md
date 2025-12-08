@@ -118,19 +118,25 @@ A `docker-compose.yml` file is included for easier deployment:
 docker-compose up -d
 ```
 
-## Screenshots
-
-## Screenshots
+## Demos
 
 <div align="center">
-  <img src="docs/images/search.webp" alt="Search Demo" width="600"/>
-  <br/>
-  <em>Classic Search Interface & Live Download Tracking</em>
-  <br/><br/>
-  <img src="docs/images/settings.webp" alt="Settings Demo" width="600"/>
-  <br/>
-  <em>Configuration Settings</em>
+  <img src="docs/images/ubuntu_test.webp" alt="Full Ubuntu Search & Download Workflow" width="100%">
+  <p><em>Full "Ubuntu" Search & Download Workflow</em></p>
 </div>
+
+<div align="center" style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+  <img src="docs/images/modern_ui.webp" alt="Modern UI" width="48%">
+  <img src="docs/images/dark_mode.webp" alt="Dark Mode" width="48%">
+</div>
+
+## Features
+- **Modern UI**: Sleek, responsive design with Material/Apple aesthetics and animations.
+- **Search**: Integrated `apibay.org` API for reliable torrent search results.
+- **Download**: WebTorrent-based engine with real-time speed, peer, and ETA stats.
+- **Retro Status**: 8-bit themed download status page ("Game Over" vibes).
+- **Dark Mode**: Toggle between Light and Dark themes with persistent preference.
+- **VPN Ready**: Containerized support for OpenVPN (requires `NET_ADMIN` cap).
 
 ## Security Notes
 

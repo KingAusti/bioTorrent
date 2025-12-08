@@ -1,37 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>bioTorrent Search</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <a href="settings.html" class="nav-link">Settings</a>
-    <a href="status.html" class="nav-link" style="right: 90px;">Active Download</a>
-    
-    <div class="container">
-        <header>
-            <h1 class="logo">
-                <span>b</span><span>i</span><span>o</span><span>T</span><span>o</span><span>r</span><span>r</span><span>e</span><span>n</span><span>t</span>
-            </h1>
-        </header>
-        
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Search torrents...">
-            <div class="buttons">
-                <button onclick="performSearch()">Search</button>
-                <button onclick="performSearch()">I'm Feeling Lucky</button>
-            </div>
-        </div>
-        
-        <div id="results" class="results">
-            <!-- Results injected here -->
-        </div>
-    </div>
-    
-    <script src="/socket.io/socket.io.js"></script>
-    <script src="script.js"></script>
-</body>
-</html>
 
+<body>
+    <header>
+        <a href="settings.html" class="nav-link">Settings</a>
+        <a href="status.html" class="nav-link">Active Download</a>
+        <!-- Theme Switch injected here by script.js -->
+    </header>
+
+    <div class="container">
+        <h1 class="logo">bioTorrent</h1>
+
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search for torrents..." autocomplete="off">
+            <button id="search-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
+
+        <script src="/socket.io/socket.io.js"></script>
+        <script src="script.js"></script>
+</body>
+
+</html>

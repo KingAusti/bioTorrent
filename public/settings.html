@@ -9,33 +9,35 @@
 </head>
 
 <body>
-    <a href="/" class="nav-link">Back to Search</a>
+    <header>
+        <a href="/" class="nav-link">Back to Search</a>
+    </header>
 
     <div class="container">
-        <h2>Settings</h2>
-        <div class="settings-form">
+        <h2 class="logo" style="margin-bottom: 2rem; font-size: 2rem;">Settings</h2>
+
+        <div class="settings-card">
             <div class="form-group">
-                <label>Search Provider URL</label>
-                <input type="text" id="searchProvider" placeholder="https://thepiratebay10.org">
+                <label for="search-provider">Search Provider URL</label>
+                <input type="text" id="search-provider" class="form-control" placeholder="https://thepiratebay10.org">
             </div>
 
             <div class="form-group">
-                <label>Download Path (Container Path)</label>
-                <input type="text" id="downloadPath" placeholder="/app/downloads">
+                <label for="download-path">Download Path (Container)</label>
+                <input type="text" id="download-path" class="form-control" placeholder="/app/downloads">
             </div>
 
             <div class="form-group">
-                <label>VPN Config Path (.ovpn)</label>
-                <input type="text" id="vpnConfigPath" placeholder="/app/config/vpn.ovpn">
+                <label for="vpn-config">VPN Config Path</label>
+                <input type="text" id="vpn-config" class="form-control" placeholder="/app/config/vpn.ovpn">
             </div>
 
-            <div class="form-group">
-                <label>
-                    <input type="checkbox" id="vpnEnabled"> Enable VPN
-                </label>
+            <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" id="vpn-enabled" style="width: 20px; height: 20px;">
+                <label for="vpn-enabled" style="margin: 0;">Enable VPN (Requires OpenVPN config)</label>
             </div>
 
-            <button onclick="saveSettings()">Save Settings</button>
+            <button id="save-settings" class="btn-primary">Save Settings</button>
         </div>
     </div>
 
@@ -46,4 +48,3 @@
 </body>
 
 </html>
-
