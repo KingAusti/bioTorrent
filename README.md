@@ -120,16 +120,14 @@ docker-compose up -d
 
 ## Screenshots
 
+## Screenshots
+
 <div align="center">
-  <img src="docs/images/search.png" alt="Search Page" width="600"/>
+  <img src="docs/images/search.webp" alt="Search Demo" width="600"/>
   <br/>
-  <em>Classic Search Interface</em>
+  <em>Classic Search Interface & Live Download Tracking</em>
   <br/><br/>
-  <img src="docs/images/status.png" alt="Status Page" width="600"/>
-  <br/>
-  <em>8-bit Themed Status Page</em>
-  <br/><br/>
-  <img src="docs/images/settings.png" alt="Settings Page" width="600"/>
+  <img src="docs/images/settings.webp" alt="Settings Demo" width="600"/>
   <br/>
   <em>Configuration Settings</em>
 </div>
