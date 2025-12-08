@@ -9,36 +9,53 @@
     <script src="/socket.io/socket.io.js"></script>
 </head>
 
-<body class="bit-theme">
-    <div class="bit-container">
-        <h2>DOWNLOADING...</h2>
-        <div id="torrentName">Waiting for data...</div>
+<body>
+    <header>
+        <a href="/" class="nav-link">New Search</a>
+        <a href="settings.html" class="nav-link">Settings</a>
+    </header>
 
-        <div class="progress-bar">
-            <div id="progressFill" class="progress-fill">
-                <div id="progressText" class="progress-text">0%</div>
+    <div class="container">
+        <!-- 8-Bit Terminal Container -->
+        <div class="terminal-wrapper">
+            <div class="status-content">
+                <div class="status-header">Downloading...</div>
+
+                <div id="torrent-name" style="margin-bottom: 20px; word-break: break-all;">Initializing...</div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+
+                <div class="grid-stats">
+                    <div class="stat-box">
+                        <div class="stat-label">SPEED</div>
+                        <div class="stat-value" id="speed">0 KB/s</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">PEERS</div>
+                        <div class="stat-value" id="peers">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">ETA</div>
+                        <div class="stat-value" id="eta">--:--</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">STATUS</div>
+                        <div class="stat-value" id="status-text">Waiting</div>
+                    </div>
+                </div>
+
+                <div id="completion-message" style="display: none; margin-top: 30px; color: var(--bit-text);">
+                    <h2 style="animation: blink 1s infinite;">DOWNLOAD COMPLETE!</h2>
+                    <p>Returning to search in 5 seconds...</p>
+                </div>
             </div>
         </div>
-
-        <div class="status-grid">
-            <div>SPEED: <span id="speed">0 KB/s</span></div>
-            <div>PEERS: <span id="peers">0</span></div>
-            <div>ETA: <span id="eta">--:--</span></div>
-            <div>STATUS: <span id="status">IDLE</span></div>
-        </div>
-
-        <div id="completion-message">
-            ✓ DOWNLOAD COMPLETE! Redirecting to search...
-        </div>
-
-        <button class="back-btn" onclick="window.location.href='/'">New Search</button>
     </div>
 
+    <script src="/socket.io/socket.io.js"></script>
     <script src="script.js"></script>
-    <script>
-        initStatusPage();
-    </script>
 </body>
 
 </html>
-

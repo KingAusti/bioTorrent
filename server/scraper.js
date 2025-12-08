@@ -55,58 +55,63 @@ function extractQuality(title) {
 }
 
 export async function search(query, providerUrl) {
-    // Basic TPB url structure. Note: Proxies differ.
-    // thepiratebay10.org structure: /search/{query}/1/99/0
-    const url = `${providerUrl}/search/${encodeURIComponent(query)}/1/99/0`;
+    // Use apibay.org for reliable JSON API
+    // Note: providerUrl might be ignored if we switch to apibay hardcoded, 
+    // or we can treat 'providerUrl' as just 'https://apibay.org' if user didn't change it.
+    // For now, let's prioritize reliability and use apibay.org directly or check if providerUrl is a known html site.
 
-    console.log(`Scraping: ${url}`);
+    // Fallback/Override to apibay for now as HTML scraping is confirmed broken
+    const apiUrl = `https://apibay.org/q.php?q=${encodeURIComponent(query)}`;
+
+    console.log(`Searching API: ${apiUrl}`);
 
     try {
-        const response = await axios.get(url, {
+        const response = await axios.get(apiUrl, {
             headers: {
                 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
             },
-            httpsAgent: new https.Agent({ rejectUnauthorized: false }),
             timeout: 10000
         });
 
-        const $ = cheerio.load(response.data);
-        const results = [];
+        const data = response.data; // Expecting JSON array
 
-        // This selector is for thepiratebay templates usually
-        $('#searchResult tr').each((i, el) => {
-            if (i === 0) return; // Skip header
+        if (!Array.isArray(data)) {
+            // Sometimes it returns { "name": "No results returned" } or similar if error
+            if (data.name === 'No results returned') return [];
+            throw new Error('Invalid API response');
+        }
 
-            const row = $(el);
-            const titleLink = row.find('.detName a');
-            const title = titleLink.text().trim();
-            const magnet = row.find('a[href^="magnet:"]').attr('href');
-            const uploaded = row.find('.detDesc').text().trim();
+        if (data.length === 1 && data[0].name === 'No results returned') {
+            return [];
+        }
 
-            // TPB structure: 
-            // td align="right" -> seeds
-            // td align="right" -> leechers
-            const seeders = parseInt(row.find('td[align="right"]').eq(0).text()) || 0;
-            const leechers = parseInt(row.find('td[align="right"]').eq(1).text()) || 0;
+        const results = data.map(item => {
+            // apibay returns simple JSON
+            const title = item.name;
+            const hash = item.info_hash;
+            const seeders = parseInt(item.seeders) || 0;
+            const leechers = parseInt(item.leechers) || 0;
+            const sizeBytes = parseInt(item.size) || 0;
 
-            const sizeMatch = uploaded.match(/Size (.*?),/);
-            const size = sizeMatch ? sizeMatch[1] : 'Unknown';
+            // Format size
+            const size = formatSize(sizeBytes);
+            const quality = extractQuality(title);
 
-            if (title && magnet) {
-                const quality = extractQuality(title);
-                results.push({
-                    title,
-                    magnet,
-                    seeders,
-                    leechers,
-                    size,
-                    quality,
-                    source: providerUrl
-                });
-            }
+            // Construct magnet
+            const magnet = `magnet:?xt=urn:btih:${hash}&dn=${encodeURIComponent(title)}`;
+
+            return {
+                title,
+                magnet,
+                seeders,
+                leechers,
+                size,
+                quality,
+                source: 'apibay.org'
+            };
         });
 
-        // Sort by seeders (popularity) in descending order
+        // Results come sorted by default? usually. Let's sort by seeders just in case.
         results.sort((a, b) => b.seeders - a.seeders);
 
         return results;
@@ -115,5 +120,13 @@ export async function search(query, providerUrl) {
         console.error('Scraper error:', error.message);
         throw error;
     }
+}
+
+function formatSize(bytes) {
+    if (bytes === 0) return '0 B';
+    const k = 1024;
+    const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 }
 
