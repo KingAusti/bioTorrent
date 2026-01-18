@@ -1,6 +1,4 @@
 import axios from 'axios';
-import * as cheerio from 'cheerio';
-import https from 'https';
 
 /**
  * Extract quality information from torrent title
